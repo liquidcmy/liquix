@@ -20,7 +20,6 @@ LIQUID is a Windows desktop application foundation for per-application network p
 
 ## Development
 
-    cd apps/desktop
     npm install
     npm run tauri:dev
 

@@ -3,7 +3,6 @@ use std::{collections::BTreeMap, fs, path::PathBuf};
 use tauri::Manager;
 
 #[derive(Debug, Serialize)]
-#[serde(rename_all = "camelCase")]
 struct RuntimeStatus {
     dns_engine: &'static str,
     per_app_dns: &'static str,

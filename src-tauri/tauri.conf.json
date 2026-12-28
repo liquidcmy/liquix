@@ -28,6 +28,7 @@
   "bundle": {
     "active": true,
     "targets": ["nsis", "msi"],
+    "icon": ["icons/icon.ico"],
     "shortDescription": "Per-app network control for games and apps",
     "category": "Utility",
     "windows": { "nsis": { "displayLanguageSelector": false } }
