@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOREN — Core UI V3</title>
+<style>
+:root{--bg:#0d0b14;--panel:#171321;--line:#40394a;--muted:#888397;--accent:#9875e8;--light:#c5b2ff;--text:#eeeaf7}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:#08070c;color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.window{width:100%;max-width:620px;min-height:570px;margin:auto;border-radius:14px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 95% 0%,#241735 0%,transparent 42%),linear-gradient(145deg,#111019,#0d0c14 70%);border:1px solid #292432;box-shadow:0 24px 70px #0009}
+.layout{display:flex;min-height:570px}
+.rail{width:47px;flex-shrink:0;border-right:1px solid #292432;background:#0d0c14;display:flex;align-items:center;flex-direction:column;padding:17px 0}
+.logo{width:23px;height:23px;border-radius:7px;background:linear-gradient(145deg,#d2baff,#9b75e8);box-shadow:0 0 17px #a77af566;margin-bottom:31px}
+.nav{width:29px;height:29px;border:1px solid transparent;border-radius:10px;display:grid;place-items:center;color:#8f899e;background:none;margin-bottom:9px}
+.nav.active{background:linear-gradient(145deg,#282136,#171421);border-color:#514461;color:#e5d8ff;box-shadow:0 0 14px #9b75e81c}
+main{flex:1;min-width:0}
+.top{height:56px;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:10px;font-weight:800;letter-spacing:4px}
+.topright{display:flex;align-items:center;gap:8px}
+.sys{font-size:8px;letter-spacing:1.5px;color:#8d879a;display:flex;align-items:center;gap:7px;margin-right:8px}
+.sys i{width:5px;height:5px;background:#a98ae8;border-radius:50%;box-shadow:0 0 8px #a98ae8}
+.winbtn{width:22px;height:22px;border:1px solid #393244;border-radius:6px;color:#a49bb2;background:#171421;font-size:12px}
+.content{padding:27px 24px 20px}
+.eyebrow{font-size:8px;letter-spacing:2px;color:#a49bae;font-weight:600}
+h1{font-size:35px;line-height:1.02;letter-spacing:-1.9px;font-weight:500;margin:12px 0 11px}
+h1 span{color:#c1a2ff}
+.subtitle{font-size:9px;color:#a09aaa}
+.connect-card{height:203px;border:1px solid #40394a;border-radius:15px;margin-top:28px;background:linear-gradient(135deg,#ffffff08,#ffffff02);box-shadow:inset 0 1px #ffffff0a;position:relative;padding:19px 21px}
+.cardtop{display:flex;justify-content:space-between;font-size:7px;letter-spacing:1.5px;color:#9e97aa}
+.state{display:flex;align-items:center;gap:5px}
+.state:before{content:"";width:5px;height:5px;background:#777080;border-radius:50%}
+.connected .state:before{background:#c2a2ff;box-shadow:0 0 8px #b58bff}
+.switch{width:90px;height:44px;border:1px solid #554b60;border-radius:30px;background:linear-gradient(135deg,#24202e,#17141e);position:absolute;top:58px;left:50%;transform:translateX(-50%);box-shadow:inset 0 2px 8px #0008}
+.knob{position:absolute;width:36px;height:36px;left:4px;top:3px;border-radius:50%;background:linear-gradient(145deg,#f0e5ff,#bd9af6);box-shadow:0 0 15px #b18cf777;transition:left .65s cubic-bezier(.2,.8,.2,1)}
+.connected .knob{left:48px}
+.connect-label{position:absolute;top:118px;left:0;right:0;text-align:center;font-size:8px;font-weight:700;letter-spacing:1.4px;color:#c9bddc}
+.connect-sub{position:absolute;top:135px;left:0;right:0;text-align:center;font-size:7px;color:#777082}
+.beam-area{position:absolute;left:21px;right:21px;bottom:35px;height:2px;background:#ffffff0b;overflow:visible}
+.beam{height:2px;width:0;background:linear-gradient(90deg,transparent,#9d75e9 20%,#eee2ff 50%,#a77bf4 80%,transparent);box-shadow:0 0 7px #c3a2ff,0 0 17px #a47ae9;transition:width 1s ease,opacity .45s}
+.connected .beam{width:100%;animation:fluoro 7s infinite}
+@keyframes fluoro{0%,8%,11%,15%,48%,51%,100%{opacity:1;filter:brightness(1)}9%,12%,49%{opacity:.42;filter:brightness(.7)}60%{opacity:.95;filter:brightness(1.3)}}
+.bottom-meta{position:absolute;bottom:16px;left:21px;right:21px;display:flex;justify-content:space-between;font-size:6px;letter-spacing:1.2px;color:#716b7c}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.smallcard{height:90px;border:1px solid #40394a;border-radius:13px;background:linear-gradient(140deg,#ffffff08,#ffffff02);padding:14px 15px;position:relative}
+.smalltitle{font-size:7px;letter-spacing:1.2px;color:#a29aad}
+.smallvalue{font-size:12px;font-weight:600;margin-top:16px}
+.smalldesc{font-size:7px;color:#898294;margin-top:5px}
+.small-icon{position:absolute;right:14px;top:13px;width:20px;height:20px;border:1px solid #443a53;border-radius:6px;background:#211a2d;color:#c1a5f4;display:grid;place-items:center;font-size:10px}
+.footer{text-align:center;font-size:6px;letter-spacing:2px;color:#5f5969;margin-top:18px}
+.settings{display:none}
+.settings h2{font-size:28px;font-weight:500;letter-spacing:-1px;margin:12px 0 22px}
+.settingrow{padding:16px;border:1px solid #40394a;border-radius:12px;background:#ffffff06;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;font-size:10px}
+.settingrow small{display:block;color:#898294;font-size:8px;margin-top:5px}
+select{background:#211a2d;color:#eee;border:1px solid #514461;border-radius:7px;padding:7px;font-size:9px}
+.toast{position:absolute;bottom:12px;left:50%;transform:translate(-50%,12px);opacity:0;background:#211a2d;border:1px solid #514461;border-radius:8px;padding:8px 12px;font-size:9px;transition:.2s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:480px){body{padding:8px}.content{padding:24px 15px}.top{padding:0 15px}h1{font-size:31px}.connect-card{margin-top:22px}}
+</style>
+</head>
+<body>
+<div class="window">
+<div class="layout">
+<aside class="rail">
+<div class="logo"></div>
+<button class="nav active" data-tab="home" aria-label="Home"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 11 8-7 8 7v9H4z"/><path d="M9 20v-6h6v6"/></svg></button>
+<button class="nav" data-tab="settings" aria-label="Settings"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="m19 13 2 1-2 4-2-1-2 1v2H9v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V4h6v2l2 1 2-1 2 4-2 1z"/></svg></button>
+<div style="margin-top:auto;font-size:7px;color:#777080">●</div>
+</aside>
+<main>
+<header class="top">
+<div class="brand">SOREN</div>
+<div class="topright"><span class="sys"><i></i>SYSTEM READY</span><button class="winbtn" data-toast="Minimize requires desktop integration">−</button><button class="winbtn" data-toast="Close requires desktop integration">×</button></div>
+</header>
+<div class="content">
+<section class="homeview">
+<div class="eyebrow">YOUR CONNECTION, REDEFINED</div>
+<h1>Move without<br><span>limits.</span></h1>
+<p class="subtitle">A better way to connect.</p>
+<div class="connect-card" id="connect-card">
+<div class="cardtop"><span>CONNECTION</span><span class="state" id="state">DISCONNECTED</span></div>
+<button class="switch" id="connect-switch" aria-label="Connect or disconnect"><span class="knob"></span></button>
+<div class="connect-label" id="connect-label">CONNECT</div>
+<div class="connect-sub">Activate your system DNS profile</div>
+<div class="beam-area"><div class="beam"></div></div>
+<div class="bottom-meta"><span id="network-label">NETWORK: NOT SELECTED</span><span id="idle-label">IDLE</span></div>
+</div>
+<div class="cards">
+<div class="smallcard"><div class="smalltitle">ACTIVE NETWORK</div><div class="small-icon">⌁</div><div class="smallvalue" id="active-network">Not selected</div><div class="smalldesc">Change in Settings</div></div>
+<div class="smallcard"><div class="smalltitle">DISCORD PRESENCE</div><div class="small-icon">✿</div><div class="smallvalue" id="discord-status">Disabled</div><div class="smalldesc">Rich Presence preference</div></div>
+</div>
+<div class="footer">S O R E N — M O V E W I T H O U T L I M I T S</div>
+</section>
+<section class="settings">
+<div class="eyebrow">PREFERENCES</div><h2>Settings<span style="color:#c1a2ff">.</span></h2>
+<div class="settingrow"><div>Network adapter<small>Choose the network SOREN should apply DNS to.</small></div><select id="adapter"><option value="">Not selected</option><option>Wi-Fi</option><option>Ethernet</option></select></div>
+<div class="settingrow"><div>Minimize to tray<small>Keep SOREN running in the background.</small></div><input type="checkbox" checked></div>
+<div class="settingrow"><div>Start minimized<small>Launch directly to the system tray.</small></div><input type="checkbox"></div>
+<div class="settingrow"><div>Language<small>Application language.</small></div><select><option>English</option><option>فارسی</option></select></div>
+<div class="settingrow"><div>Discord Rich Presence<small>Show your connection status.</small></div><input id="discord-toggle" type="checkbox"></div>
+</section>
+</div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+(()=>{const root=document.querySelector('.window');let connected=false,timer;const $=s=>root.querySelector(s);const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('show'),1900)};
+root.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{root.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('.homeview').style.display=b.dataset.tab==='home'?'block':'none';$('.settings').style.display=b.dataset.tab==='settings'?'block':'none'}));
+$('#connect-switch').addEventListener('click',()=>{if(connected){connected=false;$('#connect-card').classList.remove('connected');$('#state').textContent='DISCONNECTED';$('#connect-label').textContent='CONNECT';$('#idle-label').textContent='IDLE';toast('Disconnected (preview)')}else{$('#connect-label').textContent='CONNECTING';$('#idle-label').textContent='PLEASE WAIT';setTimeout(()=>{connected=true;$('#connect-card').classList.add('connected');$('#state').textContent='CONNECTED';$('#connect-label').textContent='CONNECTED';$('#idle-label').textContent='ACTIVE';toast('Connected (simulated preview)')},850)}});
+$('#adapter').addEventListener('change',e=>{const v=e.target.value;if(connected){e.target.value=$('#active-network').textContent==='Not selected'?'':$('#active-network').textContent;toast('Disconnect before changing network');return}$('#active-network').textContent=v||'Not selected';$('#network-label').textContent=v?'NETWORK: '+v.toUpperCase():'NETWORK: NOT SELECTED';toast(v?'Network selected':'Network cleared')});
+$('#discord-toggle').addEventListener('change',e=>{$('#discord-status').textContent=e.target.checked?'Enabled':'Disabled'});
+root.querySelectorAll('[data-toast]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.toast)));
+})();
+</script>
+</body>
+</html>
