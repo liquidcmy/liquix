@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SOREN — Proportions Fixed V7</title>
+<title>SOREN — Motion & Orbital V14</title>
 <style>
 :root{color-scheme:dark;--bg:#100e16;--line:#ffffff16;--muted:#938ba4;--text:#f4effb;--purple:#b99af4}
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}body{min-height:100dvh;background:#100e16;color:var(--text);font-family:Inter,"Segoe UI",sans-serif;display:grid;place-items:center;padding:16px;overflow:hidden}
@@ -31,6 +31,65 @@ main{padding:clamp(15px,3vh,22px) 30px;overflow:hidden;min-height:0;display:grid
 @media(max-width:620px){body{padding:8px}.app{height:calc(100dvh - 16px)}.shell{grid-template-columns:56px 1fr}main{padding:15px 15px;grid-template-rows:28px minmax(0,1fr)}h1{font-size:clamp(25px,6vw,29px)}.connection-card{padding:15px 14px;grid-template-rows:35px minmax(0,1fr)}.adapter-trigger{min-width:145px}.orbit{width:min(210px,58%)}.orbit.two{width:min(258px,70%)}.connect-switch{width:190px;height:88px}.knob{width:72px;height:72px;left:7px;top:7px}.connect-switch.connected .knob{transform:translateX(102px)}}
 @media(max-height:620px){.eyebrow{margin-top:8px}.connection-card{margin-top:8px}.connection-card{padding-top:12px;padding-bottom:12px}.connect-switch{transform:scale(.88)}.orbit{width:min(205px,55%)}.orbit.two{width:min(245px,67%)}}
 @media(prefers-reduced-motion:reduce){.orbit,.app:before,.app:after{animation:none}}
+
+/* SOREN Motion & Orbital V14 refinement */
+.app{width:min(850px,100%);height:min(720px,calc(100dvh - 32px))}
+.rail{animation:s14-rail .75s cubic-bezier(.2,.8,.2,1) both}
+main{animation:s14-main .8s .08s cubic-bezier(.2,.8,.2,1) both}
+.connection-card{padding:20px 25px 28px;animation:s14-card .9s .18s cubic-bezier(.2,.8,.2,1) both}
+.connection-card:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(112deg,transparent 25%,#ffffff0a 48%,transparent 68%);transform:translateX(-120%);animation:s14-sheen 1.5s .55s ease-out both}
+.core-area{overflow:hidden}
+.core-area:before{width:330px;height:210px;animation:s14-aura 5s ease-in-out infinite alternate}
+.orbit{width:min(380px,78%);height:auto;aspect-ratio:1;left:50%;top:47%;transform:translate(-50%,-50%) rotateX(68deg) rotateY(22deg) rotateZ(-34deg);animation:s14-orbit-a 26s linear infinite,s14-orbit-in 1.15s .25s cubic-bezier(.2,.8,.2,1) both}
+.orbit:before{width:7px;height:7px;top:-3px;left:50%;transform:translateX(-50%)}
+.orbit:after{display:none}
+.orbit.two{width:min(455px,92%);height:auto;aspect-ratio:1;left:50%;top:47%;transform:translate(-50%,-50%) rotateX(78deg) rotateY(-22deg) rotateZ(43deg);animation:s14-orbit-b 34s linear infinite,s14-orbit-in 1.25s .36s cubic-bezier(.2,.8,.2,1) both}
+.orbit.two:before{width:6px;height:6px;top:50%;left:-3px;transform:translateY(-50%)}
+.orbit.two:after{display:none}
+@keyframes s14-orbit-a{from{transform:translate(-50%,-50%) rotateX(68deg) rotateY(22deg) rotateZ(-34deg)}to{transform:translate(-50%,-50%) rotateX(68deg) rotateY(22deg) rotateZ(326deg)}}
+@keyframes s14-orbit-b{from{transform:translate(-50%,-50%) rotateX(78deg) rotateY(-22deg) rotateZ(43deg)}to{transform:translate(-50%,-50%) rotateX(78deg) rotateY(-22deg) rotateZ(-317deg)}}
+@keyframes s14-orbit-in{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+@keyframes s14-rail{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+@keyframes s14-main{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes s14-card{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes s14-sheen{to{transform:translateX(120%)}}
+@keyframes s14-aura{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.12)}}
+.switch-zone{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);width:238px;height:116px;z-index:3;animation:s14-button-in .9s .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes s14-button-in{from{opacity:0;transform:translate(-50%,-43%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.connect-switch{width:238px;height:116px;border-radius:32px}
+.connect-switch:before{border-radius:30px}
+.knob{left:10px;top:10px;width:96px;height:96px;border-radius:27px}
+.connect-switch.connected .knob{transform:translateX(122px)}
+.switch-word{right:22px}
+.connect-switch.connected .switch-word{left:18px}
+.tap-hint{position:absolute;z-index:4;left:50%;top:calc(47% + 91px);transform:translateX(-50%);font-size:9px;letter-spacing:2.4px;font-weight:700;color:#b9a9ce;white-space:nowrap;opacity:.72;transition:opacity .35s}
+.connection-card.connected .tap-hint{opacity:0}
+.beam{width:88%;left:6%;bottom:13px;height:2px;filter:blur(5px)}
+.connection-card.connected .beam{opacity:.8;filter:blur(2px);animation:s14-beam 4s ease-in-out infinite alternate}
+@keyframes s14-beam{from{opacity:.48;box-shadow:0 0 8px 2px #b99af42b,0 0 17px 5px #b99af414}to{opacity:.86;box-shadow:0 0 12px 4px #b99af45a,0 0 25px 8px #b99af426}}
+.knob svg{width:34px;height:34px;display:block}
+@media(max-width:620px){
+ .app{height:calc(100dvh - 16px)}
+ .connection-card{padding:15px 14px 25px}
+ .orbit{width:min(290px,78%)}
+ .orbit.two{width:min(345px,92%)}
+ .switch-zone{width:210px;height:104px}
+ .connect-switch{width:210px;height:104px}
+ .knob{width:84px;height:84px;left:9px;top:9px}
+ .connect-switch.connected .knob{transform:translateX(106px)}
+ .tap-hint{top:calc(47% + 83px)}
+}
+@media(max-height:620px){
+ .connection-card{padding-top:12px;padding-bottom:24px}
+ .orbit{width:min(300px,72%)}
+ .orbit.two{width:min(360px,86%)}
+ .switch-zone{transform:translate(-50%,-50%) scale(.82)}
+ .tap-hint{top:calc(47% + 77px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .rail,main,.connection-card,.switch-zone,.orbit,.core-area:before,.connection-card:after{animation:none!important}
+}
+
 </style></head>
 <body><div class="app"><div class="shell">
 <aside class="rail"><div class="brand">S</div><button class="nav active" data-page="home" title="Home">⌂</button><button class="nav" data-page="settings" title="Settings">⚙</button></aside>
@@ -40,7 +99,7 @@ main{padding:clamp(15px,3vh,22px) 30px;overflow:hidden;min-height:0;display:grid
 <button class="adapter-trigger" id="adapter-trigger"><span id="adapter-current">⌁ &nbsp; Wi-Fi</span><span class="chev">⌄</span></button><div class="adapter-menu"><div class="menu-heading">ACTIVE NETWORK INTERFACES</div><div id="adapter-list">
 <button class="adapter-option selected" data-name="Wi-Fi"><span class="adapter-icon">⌁</span><span><div class="adapter-name">Wi-Fi</div><div class="adapter-meta">Connected · Wireless</div></span><span class="check">✓</span></button>
 <button class="adapter-option" data-name="Ethernet"><span class="adapter-icon">⌗</span><span><div class="adapter-name">Ethernet</div><div class="adapter-meta">Connected · Wired</div></span><span class="check">✓</span></button></div><div class="adapter-note">Showing active interfaces detected by the system.</div></div></div></div>
-<div class="core-area"><div class="orbit"></div><div class="orbit two"></div><div class="switch-zone"><button class="connect-switch" id="connect-switch" aria-label="Connect"><span class="knob" id="knob">✧</span><span class="switch-word" id="switch-word">CONNECT</span></button></div></div><div class="beam"></div></div>
+<div class="core-area"><div class="orbit"></div><div class="orbit two"></div><div class="switch-zone"><button class="connect-switch" id="connect-switch" aria-label="Connect"><span class="knob" id="knob"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="11.5" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="18" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M18 1.8v5M18 29.2v5M1.8 18h5M29.2 18h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="switch-word" id="switch-word">CONNECT</span></button></div></div><div class="tap-hint">TAP TO CONNECT</div><div class="beam"></div></div>
 </section>
 <section class="settings" id="settings-page"><div class="eyebrow">PREFERENCES</div><h1>Make it<br>feel like yours.</h1><p class="sub">A few details. Your own flow.</p><div class="settings-card">
 <div class="setting-row"><div><div class="setting-name">Minimize to tray</div><div class="setting-desc">Keep SOREN running in the background</div></div><button class="toggle on"></button></div>
@@ -53,9 +112,9 @@ main{padding:clamp(15px,3vh,22px) 30px;overflow:hidden;min-height:0;display:grid
 (()=>{const root=document.querySelector('.app');if(root.dataset.init)return;root.dataset.init='1';const $=s=>root.querySelector(s);let selected='Wi-Fi',connected=false,busy=false,toastTimer;
 const toast=msg=>{const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100)};
 $('#adapter-trigger').addEventListener('click',()=>$('#adapter-wrap').classList.toggle('open'));
-$('#adapter-list').addEventListener('click',e=>{const item=e.target.closest('.adapter-option');if(!item)return;selected=item.dataset.name;root.querySelectorAll('.adapter-option').forEach(x=>x.classList.toggle('selected',x===item));$('#adapter-current').textContent=(selected==='Wi-Fi'?'⌁':'⌗')+'  '+selected;$('#adapter-wrap').classList.remove('open');if(connected){connected=false;$('#connect-switch').className='connect-switch';$('#connection-card').classList.remove('connected');$('#knob').textContent='✧';$('#switch-word').textContent='CONNECT'}toast(selected+' selected')});
+$('#adapter-list').addEventListener('click',e=>{const item=e.target.closest('.adapter-option');if(!item)return;selected=item.dataset.name;root.querySelectorAll('.adapter-option').forEach(x=>x.classList.toggle('selected',x===item));$('#adapter-current').textContent=(selected==='Wi-Fi'?'⌁':'⌗')+'  '+selected;$('#adapter-wrap').classList.remove('open');if(connected){connected=false;$('#connect-switch').className='connect-switch';$('#connection-card').classList.remove('connected');$('#knob').innerHTML='<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="11.5" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="18" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M18 1.8v5M18 29.2v5M1.8 18h5M29.2 18h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';$('#switch-word').textContent='CONNECT'}toast(selected+' selected')});
 document.addEventListener('click',e=>{if(!e.target.closest('#adapter-wrap'))$('#adapter-wrap').classList.remove('open')});
-$('#connect-switch').addEventListener('click',()=>{const sw=$('#connect-switch');if(busy)return;if(connected){connected=false;sw.className='connect-switch';$('#connection-card').classList.remove('connected');$('#knob').textContent='✧';$('#switch-word').textContent='CONNECT';toast('Disconnected');return}busy=true;sw.disabled=true;$('#switch-word').textContent='…';setTimeout(()=>{connected=true;sw.className='connect-switch connected';$('#connection-card').classList.add('connected');$('#knob').textContent='✓';$('#switch-word').textContent='ACTIVE';sw.disabled=false;busy=false},1500)});
+$('#connect-switch').addEventListener('click',()=>{const sw=$('#connect-switch');if(busy)return;if(connected){connected=false;sw.className='connect-switch';$('#connection-card').classList.remove('connected');$('#knob').textContent='✧';$('#switch-word').textContent='CONNECT';toast('Disconnected');return}busy=true;sw.disabled=true;$('#switch-word').textContent='…';setTimeout(()=>{connected=true;sw.className='connect-switch connected';$('#connection-card').classList.add('connected');$('#knob').innerHTML='<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M7 18.5c0-5.8 4.7-10.5 10.5-10.5h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M29 17.5c0 5.8-4.7 10.5-10.5 10.5h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 8l3.5 3.5L18 15M18 21l-3.5 3.5L18 28" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';$('#switch-word').textContent='ROUTING';sw.disabled=false;busy=false},1500)});
 root.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>{root.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x===n));const home=n.dataset.page==='home';$('#home-page').classList.toggle('hidden',!home);$('#settings-page').classList.toggle('visible',!home)}));
 root.querySelectorAll('.toggle').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('on')));
 if(window.sorenBridge&&typeof window.sorenBridge.getActiveAdapters==='function'){window.sorenBridge.getActiveAdapters().then(adapters=>{if(!Array.isArray(adapters))return;const list=$('#adapter-list');list.innerHTML='';adapters.forEach((a,i)=>{const b=document.createElement('button');b.className='adapter-option'+(i===0?' selected':'');b.dataset.name=a.name;const icon=document.createElement('span');icon.className='adapter-icon';icon.textContent=a.type==='wireless'?'⌁':'⌗';const details=document.createElement('span'),name=document.createElement('div'),meta=document.createElement('div');name.className='adapter-name';name.textContent=a.name;meta.className='adapter-meta';meta.textContent=(a.status||'Connected')+' · '+(a.type||'Network');details.append(name,meta);const check=document.createElement('span');check.className='check';check.textContent='✓';b.append(icon,details,check);list.append(b)});if(adapters.length){selected=adapters[0].name;$('#adapter-current').textContent='⌁  '+selected}}).catch(()=>{})}
